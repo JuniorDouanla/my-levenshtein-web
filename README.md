@@ -1,27 +1,33 @@
-# Welcome to My Levenshtein Web
-***
+# Bienvenue dans My Levenshtein
 
-## Task
-this project is to implement a simplified version of the Levenshtein algorithm. The function must compare two strings of identical length character by character, count the number of differences between them, and return `-1` if the strings do not have the exact same size.
+## Tâche
+Le but est d'écrire une fonction qui calcule la version Qwasar du nombre de Levenshtein entre deux chaînes de caractères : une valeur qui montre à quel point deux mots sont différents.
+
+La fonction reçoit deux chaînes et renvoie le nombre de positions où leurs caractères ne sont pas les mêmes. La difficulté est de bien gérer les cas particuliers : deux chaînes de longueurs différentes doivent renvoyer -1, et deux chaînes vides doivent renvoyer 0.
 
 ## Description
-To solve this problem, the `my_levenshtein` function first checks whether the lengths of the two input strings match. If they are equal, it iterates simultaneously through both strings from index `0` to the end, incrementing a difference counter every time two characters at the same position do not match.
+J'ai résolu l'exercice en JavaScript en trois étapes :
+1. Si les deux chaînes n'ont pas la même longueur, la fonction renvoie -1.
+2. Sinon, une boucle `for` parcourt les deux chaînes en même temps, position par position.
+3. À chaque fois que les caractères à la même position sont différents, le compteur `differences` augmente de 1. La fonction renvoie ce compteur à la fin.
+
+Exemples :
+- "GGACTGA" et "GGACTGA" → 0
+- "ACCAGGG" et "ACTATGG" → 2
+- "GGACGGATTCTG" et "AGG" → -1
+- "" et "" → 0
 
 ## Installation
-This project is written in standard JavaScript and does not require any external dependencies or third-party packages. Simply clone the repository onto your local machine to access the source file.
+Aucune installation nécessaire. Il suffit d'avoir Node.js.
 
-## Usage
-TODO - How does it work?
-You can import or include the `my_levenshtein` function in your script and call it by passing two string arguments:
+## Utilisation
+Appelez la fonction avec deux chaînes :
 
-```javascript
-my_levenshtein("GGACTGA", "GGACTGA"); // returns 0
-my_levenshtein("ACCAGGG", "ACTATGG"); // returns 2
-my_levenshtein("GGACGGATTCTG", "AGG"); // returns -1
-```
+    console.log(my_levenshtein("ACCAGGG", "ACTATGG")); // 2
 
-### The Core Team
+Pour tester, ajoutez cette ligne à la fin du fichier, puis lancez :
 
+    node my_levenshtein.js
 
-<span><i>Made at <a href='https://qwasar.io'>Qwasar SV -- Software Engineering School</a></i></span>
-<span><img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px' /></span>
+### L'équipe
+DOUANLA FOPA Junior
